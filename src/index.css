@@ -1,0 +1,386 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe7ff;
+  --color-brand-200: #bcd3ff;
+  --color-brand-300: #8eb5ff;
+  --color-brand-400: #5a8fff;
+  --color-brand-500: #1f6bff;
+  --color-brand-600: #1557e6;
+  --color-brand-700: #1146bd;
+  --color-brand-800: #133d96;
+  --color-brand-900: #153677;
+
+  /* App frame (sidebar / mobile header) */
+  --color-frame: #121212;
+  --color-money: #22c08f;
+
+  --color-ink-950: #08090c;
+  --color-ink-900: #11141b;
+  --color-ink-850: #151922;
+  --color-ink-800: #1a1f2a;
+  --color-ink-700: #232937;
+  --color-ink-600: #2e3546;
+  --color-ink-500: #3f475b;
+
+  /* Motion: iOS sheet curve + Material 3 "emphasized" curves */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+
+  --animate-sheet-up: sheet-up 0.46s var(--ease-ios) both;
+  --animate-sheet-down: sheet-down 0.3s var(--ease-emphasized-accel) both;
+  --animate-fade-in: fade-in 0.3s var(--ease-emphasized) both;
+  --animate-fade-out: fade-out 0.25s var(--ease-emphasized-accel) both;
+  --animate-pop: pop 0.4s var(--ease-ios) both;
+  --animate-pop-out: pop-out 0.2s var(--ease-emphasized-accel) both;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes sheet-down {
+  from { transform: translateY(var(--drag-y, 0px)); }
+  to { transform: translateY(100%); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes pop {
+  0% { transform: scale(0.94) translateY(8px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes pop-out {
+  to { transform: scale(0.96); opacity: 0; }
+}
+@keyframes toast-in {
+  from { transform: translateY(-24px) scale(0.96); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+/* Page transitions (View Transitions API) */
+@keyframes page-out-left {
+  to { transform: translateX(-6%); opacity: 0; }
+}
+@keyframes page-in-right {
+  from { transform: translateX(8%); opacity: 0; }
+}
+@keyframes page-out-right {
+  to { transform: translateX(6%); opacity: 0; }
+}
+@keyframes page-in-left {
+  from { transform: translateX(-8%); opacity: 0; }
+}
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+@utility text-muted {
+  color: var(--color-slate-500);
+  &:where(.dark, .dark *) {
+    color: var(--color-slate-400);
+  }
+}
+
+@utility card {
+  border-radius: 1.5rem;
+  background-color: white;
+  border: 1px solid var(--color-slate-100);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.03);
+  &:where(.dark, .dark *) {
+    background-color: var(--color-ink-850);
+    border-color: rgb(255 255 255 / 0.05);
+    box-shadow: none;
+  }
+}
+
+@utility input {
+  width: 100%;
+  border-radius: 0.875rem;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.95rem;
+  background-color: var(--color-slate-100);
+  border: 1.5px solid transparent;
+  outline: none;
+  transition: border-color 0.15s, background-color 0.15s;
+  &:focus {
+    border-color: var(--color-brand-500);
+    background-color: white;
+  }
+  &:where(.dark, .dark *) {
+    background-color: var(--color-ink-700);
+    color: var(--color-slate-100);
+  }
+  &:where(.dark, .dark *):focus {
+    background-color: var(--color-ink-800);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  padding: 0.75rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.35s var(--ease-spring), background-color 0.2s, opacity 0.2s;
+  user-select: none;
+  &:active {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+@utility btn-primary {
+  background-color: var(--color-frame);
+  color: white;
+  box-shadow: 0 8px 20px -10px rgb(18 18 18 / 0.6);
+  &:where(.dark, .dark *) {
+    background-color: var(--color-brand-500);
+    box-shadow: 0 8px 20px -10px rgb(31 107 255 / 0.7);
+  }
+}
+
+@utility btn-ghost {
+  background-color: var(--color-slate-100);
+  &:where(.dark, .dark *) {
+    background-color: var(--color-ink-700);
+  }
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--color-slate-100);
+  transition: all 0.15s;
+  &:where(.dark, .dark *) {
+    background-color: var(--color-ink-700);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white text-slate-900 antialiased dark:bg-ink-900 dark:text-slate-100;
+        overscroll-behavior-y: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+  ::selection {
+    background: rgb(31 107 255 / 0.25);
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion
+   --------------------------------------------------------------------------- */
+
+/* Staggered list entrance: set --i on each child */
+.rise {
+  animation: rise 0.55s var(--ease-emphasized-decel) backwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 35ms);
+}
+.grow-x {
+  transform-origin: left center;
+  animation: grow-x 0.9s var(--ease-emphasized-decel) backwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 50ms + 120ms);
+}
+.grow-y {
+  transform-origin: bottom center;
+  animation: grow-y 0.7s var(--ease-emphasized-decel) backwards;
+  animation-delay: calc(var(--i, 0) * 14ms);
+}
+
+/* Tactile press feedback on anything tappable */
+.press {
+  transition: transform 0.35s var(--ease-spring);
+}
+.press:active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
+}
+
+/* Page switch: only the page content animates; frame and nav stay put. */
+.page-view {
+  view-transition-name: page;
+}
+::view-transition-old(page) {
+  animation: page-out-left 0.22s var(--ease-emphasized-accel) both;
+}
+::view-transition-new(page) {
+  animation: page-in-right 0.45s var(--ease-emphasized-decel) both;
+}
+html[data-nav-dir='back']::view-transition-old(page) {
+  animation-name: page-out-right;
+}
+html[data-nav-dir='back']::view-transition-new(page) {
+  animation-name: page-in-left;
+}
+/* Keep the rest of the screen still and LIVE during page switches:
+   drop the frozen "old" screenshot so the frame, header and FAB never flash,
+   and show the new state immediately (only .page-view slides). */
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* The bottom nav is its own layer that is never re-animated, so its
+   bubble keeps gliding with its normal CSS transition. */
+.nav-live {
+  view-transition-name: bottom-nav;
+}
+::view-transition-old(bottom-nav) {
+  display: none;
+}
+::view-transition-new(bottom-nav) {
+  animation: none;
+}
+::view-transition-group(bottom-nav),
+::view-transition-group(root),
+::view-transition-group(page) {
+  /* no size/position morphing between pages of different heights */
+  animation: none;
+}
+::view-transition-image-pair(page) {
+  isolation: auto;
+}
+::view-transition-old(page),
+::view-transition-new(page) {
+  /* keep snapshots at natural size, anchored to the top */
+  height: auto;
+  object-fit: none;
+  object-position: top;
+}
+
+/* Theme switch: circular reveal from the tapped button (Pixel style) */
+html[data-vt='theme']::view-transition-old(root) {
+  animation: none;
+  z-index: 0;
+}
+html[data-vt='theme']::view-transition-new(root) {
+  animation: reveal 0.6s var(--ease-emphasized) both;
+  z-index: 1;
+}
+html[data-vt='theme']::view-transition-old(root) {
+  display: block;
+}
+html[data-vt='theme'] .page-view,
+html[data-vt='theme'] .nav-live {
+  view-transition-name: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Browsers without View Transitions still get a soft entrance */
+@supports not (view-transition-name: none) {
+  .page-view {
+    animation: rise 0.45s var(--ease-emphasized-decel) both;
+  }
+}
+
+@keyframes icon-pop {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.icon-pop {
+  animation: icon-pop 0.45s var(--ease-emphasized-decel);
+}
+
+/* Sheet content trails the sheet slightly for a layered, native feel */
+@keyframes sheet-rise {
+  from { transform: translateY(22px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-rise {
+  animation: sheet-rise 0.5s var(--ease-emphasized-decel) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 45ms);
+}
+@keyframes tile-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.tile-pop {
+  display: block;
+  animation: tile-pop 0.45s var(--ease-spring) backwards;
+  animation-delay: calc(140ms + min(var(--i, 0), 12) * 28ms);
+}
