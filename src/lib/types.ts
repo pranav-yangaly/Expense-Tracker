@@ -6,6 +6,7 @@ export interface Profile {
   currency: string;
   monthStartDay: number;
   theme: ThemePref;
+  navTransparency?: number;
   initialized: boolean;
 }
 

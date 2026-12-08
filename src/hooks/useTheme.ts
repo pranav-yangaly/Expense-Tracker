@@ -13,7 +13,14 @@ export function applyTheme(pref: ThemePref) {
   }
 }
 
-export function useTheme(pref: ThemePref) {
+export function applyNavTransparency(pct = 50) {
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  // 0% transparency -> 0.94 opacity (frosted solid), 50% -> 0.52 (liquid glass), 100% -> 0.10 (ultra clear)
+  const opacity = +(0.94 - (clamped / 100) * 0.84).toFixed(3);
+  document.documentElement.style.setProperty('--nav-opacity', String(opacity));
+}
+
+export function useTheme(pref: ThemePref, navTransparency = 50) {
   useEffect(() => {
     applyTheme(pref);
     if (pref !== 'system') return;
@@ -22,4 +29,8 @@ export function useTheme(pref: ThemePref) {
     mq.addEventListener('change', fn);
     return () => mq.removeEventListener('change', fn);
   }, [pref]);
+
+  useEffect(() => {
+    applyNavTransparency(navTransparency);
+  }, [navTransparency]);
 }

@@ -35,7 +35,7 @@ const TAB_ORDER: Tab[] = ['dashboard', 'expenses', 'analytics', 'recurring', 'se
 
 function Shell() {
   const { ready, profile } = useData();
-  useTheme(profile.theme);
+  useTheme(profile.theme, profile.navTransparency);
   const [tab, setTabState] = useState<Tab>(() => (sessionStorage.getItem(TAB_KEY) as Tab) || 'dashboard');
   const [sheet, setSheet] = useState<{ open: boolean; expense: Expense | null }>({ open: false, expense: null });
 

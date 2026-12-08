@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useRef, useState, type ReactNode } from 'react';
 import { signOut } from 'firebase/auth';
-import { ChevronRight, CloudOff, Coins, Download, HardDrive, LogOut, Monitor, Moon, Plus, Search, Sun, Target, Upload } from 'lucide-react';
+import { ChevronRight, CloudOff, Coins, Download, HardDrive, Layers, LogOut, Monitor, Moon, Plus, Search, Sun, Target, Upload } from 'lucide-react';
 import { useData } from '../hooks/useData';
 import { getAuthInstance } from '../firebase';
 import { Sheet } from '../components/Sheet';
@@ -11,7 +11,7 @@ import { allCurrencies, currencyName, currencySymbol, formatMoney } from '../lib
 import { downloadText, expensesToCsv } from '../lib/export';
 import type { Category, ThemePref } from '../lib/types';
 import { haptic, themeTransition } from '../lib/motion';
-import { applyTheme } from '../hooks/useTheme';
+import { applyNavTransparency, applyTheme } from '../hooks/useTheme';
 
 const ImportSheet = lazy(() => import('../components/ImportSheet'));
 
@@ -93,6 +93,17 @@ export function Settings() {
     return m;
   }, [expenses]);
 
+  const savedTransparency = profile.navTransparency ?? 50;
+  const [transparency, setTransparency] = useState(savedTransparency);
+  const [prevTransparency, setPrevTransparency] = useState(savedTransparency);
+  if (prevTransparency !== savedTransparency) {
+    setPrevTransparency(savedTransparency);
+    setTransparency(savedTransparency);
+  }
+  const commitTransparency = (next: number) => {
+    if (next !== savedTransparency) updateProfile({ navTransparency: next });
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader title="Settings" />
@@ -144,6 +155,58 @@ export function Settings() {
               { value: 'system', label: <><Monitor className="h-4 w-4" /> Auto</> },
             ]}
           />
+        </div>
+        <div className="px-4 py-3.5">
+          <div className="flex items-center gap-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 dark:bg-ink-700 dark:text-slate-300">
+              <Layers className="h-4.5 w-4.5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-medium">Bottom nav transparency</p>
+              <p className="text-xs text-muted">Mobile floating glass bar</p>
+            </div>
+            <div className="flex items-center gap-2">
+              {transparency !== 50 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    haptic(6);
+                    setTransparency(50);
+                    applyNavTransparency(50);
+                    commitTransparency(50);
+                  }}
+                  className="text-xs font-semibold text-brand-600 hover:underline dark:text-brand-400"
+                >
+                  Reset
+                </button>
+              )}
+              <span className="tabular w-10 text-right text-sm font-semibold text-muted">{transparency}%</span>
+            </div>
+          </div>
+          <div className="mt-3 pl-12">
+            <input
+              type="range"
+              aria-label="Bottom nav transparency"
+              min={0}
+              max={100}
+              step={5}
+              value={transparency}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                setTransparency(next);
+                applyNavTransparency(next);
+              }}
+              onPointerUp={(e) => commitTransparency(Number(e.currentTarget.value))}
+              onTouchEnd={(e) => commitTransparency(Number(e.currentTarget.value))}
+              onKeyUp={(e) => commitTransparency(Number(e.currentTarget.value))}
+              onBlur={(e) => commitTransparency(Number(e.currentTarget.value))}
+              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-brand-500 dark:bg-ink-700"
+            />
+            <div className="mt-1.5 flex justify-between text-[11px] font-medium text-muted">
+              <span>Frosted</span>
+              <span>Clear</span>
+            </div>
+          </div>
         </div>
       </Section>
 

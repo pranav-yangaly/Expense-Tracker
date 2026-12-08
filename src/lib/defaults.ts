@@ -4,6 +4,7 @@ export const DEFAULT_PROFILE: Profile = {
   currency: 'INR',
   monthStartDay: 1,
   theme: 'system',
+  navTransparency: 50,
   initialized: true,
 };
 
