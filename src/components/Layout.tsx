@@ -82,7 +82,7 @@ export function Layout({ tab, onTab, onAdd, children }: { tab: Tab; onTab: (t: T
 
       {/* Content panel */}
       <div className="flex min-h-[calc(100dvh-88px)] flex-1 rounded-t-[32px] bg-white md:min-h-[calc(100dvh-2rem)] md:rounded-[32px] dark:bg-ink-900">
-        <main className="mx-auto w-full min-w-0 max-w-3xl flex-1 px-5 pb-32 pt-6 md:px-10 md:pb-12 md:pt-10">
+        <main className="mx-auto w-full min-w-0 max-w-3xl flex-1 px-5 pb-36 pt-6 md:px-10 md:pb-12 md:pt-10">
           {!online && <OfflinePill className="mb-4 md:hidden" />}
           {children}
         </main>
@@ -97,40 +97,55 @@ export function Layout({ tab, onTab, onAdd, children }: { tab: Tab; onTab: (t: T
       <button
         aria-label="Add expense"
         onClick={onAdd}
-        className="fixed bottom-[calc(80px+env(safe-area-inset-bottom))] right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-brand-500 text-white shadow-[0_12px_30px_-8px_rgba(31,107,255,0.85)] press md:hidden"
+        className="press fixed bottom-[calc(92px+max(env(safe-area-inset-bottom),14px))] right-4 z-40 grid h-14 w-14 place-items-center rounded-full border border-white/35 bg-brand-500/90 text-white backdrop-blur-xl shadow-[0_14px_32px_-6px_rgba(31,107,255,0.72),inset_0_1.5px_1px_rgba(255,255,255,0.55)] md:hidden"
       >
         <Plus className="h-7 w-7" strokeWidth={2.5} />
       </button>
 
-      {/* Mobile bottom nav */}
-      <nav className="nav-live pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-slate-100 bg-white/90 backdrop-blur-xl md:hidden dark:border-white/5 dark:bg-ink-900/90">
-        <div className="relative mx-auto grid h-16 max-w-lg grid-cols-5">
-          {/* Material-style pill that glides to the active tab */}
+      {/* Mobile floating Liquid Glass bottom nav */}
+      <nav
+        aria-label="Primary"
+        className="nav-live pointer-events-none fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),14px)] z-30 flex justify-center px-3 md:hidden"
+      >
+        <div className="liquid-glass-nav pointer-events-auto relative w-full max-w-[430px] overflow-hidden rounded-full p-1.5">
+          {/* Specular top rim sheen */}
           <span
             aria-hidden
-            className="absolute left-0 top-2 flex w-1/5 justify-center transition-transform duration-500 ease-[var(--ease-spring)]"
-            style={{ transform: `translateX(${activeIdx * 100}%)` }}
-          >
-            <span className="h-8 w-14 rounded-full bg-brand-500/12 dark:bg-brand-500/20" />
-          </span>
-          {TABS.map((t) => {
-            const Icon = t.icon;
-            const active = tab === t.id;
-            return (
-              <button
-                key={t.id}
-                onClick={() => onTab(t.id)}
-                className={`press relative flex flex-col items-center justify-center gap-1 pt-1 text-[11px] font-medium transition-colors duration-300 ${
-                  active ? 'text-brand-600 dark:text-brand-300' : 'text-slate-400 dark:text-slate-500'
-                }`}
-              >
-                <span className="grid h-8 place-items-center">
-                  <Icon key={active ? 'on' : 'off'} className={`h-[22px] w-[22px] ${active ? 'icon-pop' : ''}`} strokeWidth={active ? 2.4 : 1.9} />
-                </span>
-                {t.label}
-              </button>
-            );
-          })}
+            className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-white/40"
+          />
+          <div className="relative grid h-[54px] grid-cols-5 items-center">
+            {/* Liquid glass active lens that glides across tabs */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/5 p-0.5 transition-transform duration-500 ease-[var(--ease-spring)]"
+              style={{ transform: `translateX(${activeIdx * 100}%)` }}
+            >
+              <span className="liquid-glass-pill block h-full w-full rounded-full" />
+            </span>
+            {TABS.map((t) => {
+              const Icon = t.icon;
+              const active = tab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => onTab(t.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`press relative z-10 flex h-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[10.5px] font-semibold tracking-[-0.01em] transition-colors duration-300 ${
+                    active
+                      ? 'text-brand-600 dark:text-white'
+                      : 'text-slate-600/85 hover:text-slate-900 dark:text-white/65 dark:hover:text-white/90'
+                  }`}
+                >
+                  <Icon
+                    key={active ? 'on' : 'off'}
+                    className={`h-[20px] w-[20px] shrink-0 ${active ? 'icon-pop' : ''}`}
+                    strokeWidth={active ? 2.35 : 1.85}
+                  />
+                  <span className="max-w-full truncate leading-tight">{t.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </nav>
     </div>
